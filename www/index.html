@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Uzbek Vice Day</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="gameCanvas"></canvas>
+  <div id="debugError" class="debug-error hidden"></div>
+
+  <div id="splashScreen" class="overlay">
+    <div class="splash-card">
+      <h1>UZBEK VICE DAY</h1>
+      <p class="subtitle">Parij kvartallari • Ochiq dunyo</p>
+      <div class="progress-wrap">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+      <div id="loadStatus" class="load-status">Yuklanmoqda...</div>
+      <button id="enterBtn" class="btn-primary hidden">O‘yinga kirish ▶</button>
+    </div>
+  </div>
+
+  <div id="hud" class="hidden">
+    <div class="hud-top-left">
+      <div class="stat">HP: <span id="hpVal">100</span></div>
+      <div class="stat">$ <span id="moneyVal">50000</span></div>
+      <div class="stat wanted" id="wantedVal"></div>
+      <div class="stat weapon" id="weaponVal">Pistolet</div>
+    </div>
+
+    <div class="hud-top-right">
+      <button id="btnMap" class="hud-btn">🗺️</button>
+      <button id="btnGarage" class="hud-btn">🚗</button>
+      <button id="btnSettings" class="hud-btn">⚙️</button>
+    </div>
+
+    <canvas id="radarCanvas" width="120" height="120"></canvas>
+
+    <div class="controls-left">
+      <button class="ctrl-btn" data-key="up">▲</button>
+      <div class="ctrl-row">
+        <button class="ctrl-btn" data-key="left">◀</button>
+        <button class="ctrl-btn" data-key="down">▼</button>
+        <button class="ctrl-btn" data-key="right">▶</button>
+      </div>
+    </div>
+
+    <div class="controls-right">
+      <button id="btnCar" class="action-btn">🚘</button>
+      <button id="btnWeapon" class="action-btn">🔁</button>
+      <button id="btnFire" class="action-btn fire">🔥</button>
+    </div>
+  </div>
+
+  <div id="mapModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>Katta Xarita</span>
+        <button class="close-btn" data-close="mapModal">✕</button>
+      </div>
+      <canvas id="bigMapCanvas" width="520" height="300"></canvas>
+      <div class="legend">
+        <span>🟢 Siz</span>
+        <span>🟣 Night Club</span>
+        <span>🟡 Missiya</span>
+        <span>🔴 Politsiya</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="garageModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>Garaj va Skinlar</span>
+        <button class="close-btn" data-close="garageModal">✕</button>
+      </div>
+      <div id="garageList" class="grid-list"></div>
+    </div>
+  </div>
+
+  <div id="settingsModal" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-header">
+        <span>Sozlamalar</span>
+        <button class="close-btn" data-close="settingsModal">✕</button>
+      </div>
+      <label class="setting-row">
+        <span>SFX ovoz</span>
+        <input type="checkbox" id="optSfx" checked />
+      </label>
+      <label class="setting-row">
+        <span>Kamera titrashi (Shake)</span>
+        <input type="checkbox" id="optShake" checked />
+      </label>
+      <label class="setting-row">
+        <span>Radar ko‘rinishi</span>
+        <input type="checkbox" id="optRadar" checked />
+      </label>
+      <label class="setting-row">
+        <span>Soyalar</span>
+        <input type="checkbox" id="optShadows" checked />
+      </label>
+      <button id="btnReset" class="btn-danger">Progressni tozalash</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
